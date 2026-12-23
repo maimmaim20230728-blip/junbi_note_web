@@ -50,12 +50,23 @@
     api.Tap.bind(b, fn);
     return b;
   }
-  /* 2段階の「けす」: 1回目で文言が「ほんとうに けしますか?」に変わり、2回目で実行 */
+  /* 2段階の「けす」: 1回目で文言が「ほんとうに けしますか?」に変わり、2回目で実行。
+     DEL_WAIT ミリ秒 何もしなければ元の文言に戻る(構えたまま残ると、あとで触っただけで消える。今日の記録帳と同じ4秒) */
+  var DEL_WAIT = 4000;
   function delBtn(api, fn){
-    var armed = false;
+    var armed = false, timer = 0, label = '';
     var b = api.el('button', 'btn danger', api.T('common.del'));
+    function disarm(){ armed = false; clearTimeout(timer); b.textContent = label; }
     api.Tap.bind(b, function(){
-      if(!armed){ armed = true; b.textContent = api.T('common.delConfirm'); return; }
+      if(!armed){
+        armed = true;
+        label = b.textContent;   // 呼ぶ側が文言を変えている(「言えた ことの きろくを けす」)ので、押した時の字を覚える
+        b.textContent = api.T('common.delConfirm');
+        clearTimeout(timer);
+        timer = setTimeout(disarm, DEL_WAIT);
+        return;
+      }
+      disarm();
       fn();
     });
     return b;
@@ -87,5 +98,5 @@
     try{ close.focus(); }catch(_){}
     return doClose;
   }
-  window.JUNBI_UI = { uid: uid, today: today, fmt: fmt, list: list, obj: obj, input: input, textarea: textarea, select: select, field: field, btn: btn, delBtn: delBtn, openOv: openOv };
+  window.JUNBI_UI = { uid: uid, today: today, fmt: fmt, list: list, obj: obj, input: input, textarea: textarea, select: select, field: field, btn: btn, delBtn: delBtn, openOv: openOv, DEL_WAIT: DEL_WAIT };
 })();

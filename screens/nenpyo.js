@@ -25,6 +25,11 @@
       var note = U.obj(api, 'note.v1', { who:'' });
 
       function kindLabel(k){ return T('screen.nenpyo.kinds.' + k); }
+      function hasDate(r){ return /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || '')); }
+      function yearAgo(day){
+        var y = Number(day.slice(0, 4)) - 1, md = day.slice(5);
+        return y + '-' + (md === '02-29' ? '02-28' : md);
+      }
       function sorted(list){ return list.slice().sort(function(a, b){ return String(a.date).localeCompare(String(b.date)); }); }
       function persist(list){ if(!api.save('timeline.v1', list)){ api.toast(T('common.storageFull')); return false; } rows = list; return true; }
 
@@ -37,10 +42,23 @@
       /* 追加・編集フォーム(1つを使い回す) */
       var formBox = api.el('div');
       formBox.id = 'nenpyo-form';
-      var addB = U.btn(api, 'primary wide', T('screen.nenpyo.addBtn'), function(){ openForm(null); });
+      var openId = null, changed = null;   // いま開いている欄(新しく足す欄は '')と、字を変えたかを調べる関数
+      var addB = U.btn(api, 'primary wide', T('screen.nenpyo.addBtn'), function(){ askForm(null); });
       addB.id = 'nenpyo-add';
       c.appendChild(addB);
       c.appendChild(formBox);
+
+      /* 「足す」「なおす」を押したとき: 書きかけのまま別の欄を開くと字が消えるので、先に確かめる。
+         同じ欄をもう一度押したときは開き直さない(字はそのまま)。変えていなければ聞かない */
+      function askForm(row, after){
+        function go(){ openForm(row); if(after) after(); }
+        if(formBox.firstChild && changed && changed()){
+          if(openId === (row ? row.id : '')){ if(after) after(); return; }
+          api.ask(T('common.discardOpen'), function(ok){ if(ok) go(); }, false);
+          return;
+        }
+        go();
+      }
 
       /* 開く(dr = 書きかけから戻すときの中身) */
       function openForm(row, dr){
@@ -67,6 +85,9 @@
         date.addEventListener('change', keep);
         kind.addEventListener('change', keep);
         function close(){ formBox.textContent = ''; api.remove(DRAFT); }
+        openId = isNew ? '' : row.id;
+        var ctrls = { date: date, kind: kind, text: text, feel: feel, look: look };
+        changed = function(){ return ['date', 'kind', 'text', 'feel', 'look'].some(function(k){ return String(ctrls[k].value || '') !== String(init[k] || ''); }); };
         card.appendChild(U.field(api, T('screen.nenpyo.date'), date));
         card.appendChild(U.field(api, T('screen.nenpyo.kind'), kind));
         card.appendChild(U.field(api, T('screen.nenpyo.text'), text));
@@ -116,12 +137,12 @@
         sorted(rows).forEach(function(r){
           var li = api.el('li', 'tappable kind-' + r.kind);
           var g = api.el('div', 'grow');
-          g.appendChild(api.el('div', 'hint', r.date + '  ' + kindLabel(r.kind)));
+          g.appendChild(api.el('div', 'hint', (hasDate(r) ? r.date + '  ' : '') + kindLabel(r.kind)));
           g.appendChild(api.el('div', 'item-title', r.text));
           if(r.feel) g.appendChild(api.el('div', 'hint', T('screen.nenpyo.feel') + ': ' + r.feel));
           if(r.look) g.appendChild(api.el('div', 'hint', T('screen.nenpyo.look') + ': ' + r.look));
           li.appendChild(g);
-          li.appendChild(U.btn(api, 'small', T('common.edit'), function(){ openForm(r); try{ formBox.scrollIntoView(); }catch(_){} }));
+          li.appendChild(U.btn(api, 'small', T('common.edit'), function(){ askForm(r, function(){ try{ formBox.scrollIntoView(); }catch(_){} }); }));
           ul.appendChild(li);
         });
         listBox.appendChild(ul);
@@ -167,15 +188,54 @@
       api.Tap.bind(feelChip, function(){ showFeel = !showFeel; api.setExtra('nenpyoFeel', showFeel); feelChip.classList.toggle('on', showFeel); });
       var fw = api.el('div', 'chips'); fw.appendChild(feelChip); c.appendChild(fw);
 
+      /* 見せる期間(ぜんぶ / 直近1年だけ)。はじめは ぜんぶ */
+      var yearOnly = api.getExtra('nenpyoYear', false) === true;
+      c.appendChild(api.el('p', 'hint', T('screen.nenpyo.spanLabel')));
+      var spanBox = api.el('div', 'chips span-chips');
+      var spanBtns = [false, true].map(function(y){
+        var ch = api.el('button', 'chip', T(y ? 'screen.nenpyo.spanYear' : 'screen.nenpyo.spanAll'));
+        ch.id = y ? 'nenpyo-span-year' : 'nenpyo-span-all';
+        api.Tap.bind(ch, function(){ yearOnly = y; api.setExtra('nenpyoYear', y); drawSpan(); });
+        spanBox.appendChild(ch);
+        return ch;
+      });
+      function drawSpan(){
+        spanBtns.forEach(function(ch, i){
+          var on = (i === 1) === yearOnly;
+          ch.classList.toggle('on', on);
+          ch.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+      drawSpan();
+      c.appendChild(spanBox);
+
       var showB = U.btn(api, 'primary wide', T('common.show'), function(){
         var list = sorted(rows).filter(function(r){ return showKinds.indexOf(r.kind) >= 0; });
+        var since = '';
+        if(yearOnly){
+          /* 1年前の同じ日から。2月29日は 2月28日から。日付の無い行は必ず残して最後に並べる */
+          since = yearAgo(U.today());
+          var dated = list.filter(function(r){ return hasDate(r) && r.date >= since; });
+          list = dated.concat(list.filter(function(r){ return !hasDate(r); }));
+        }
         U.openOv(api, function(box){
           box.appendChild(api.el('div', 'show-head', T('screen.nenpyo.ovHead')));
           if(note.who) box.appendChild(api.el('p', 'show-label', U.fmt(T('screen.ichimai.ovWho'), { who: note.who })));
+          if(since){
+            var sn = api.el('p', 'note');
+            sn.id = 'nenpyo-ov-span';
+            /* 日付は 途中で折らない・アラビア語でも左から右 */
+            var sp = T('screen.nenpyo.ovYearNote').split('{d}');
+            sn.appendChild(api.el('span', null, sp[0]));
+            var sd = api.el('span', 'ov-date', since); sd.setAttribute('dir', 'ltr');
+            sn.appendChild(sd);
+            sn.appendChild(api.el('span', null, sp.slice(1).join('')));
+            box.appendChild(sn);
+          }
           if(!list.length){ box.appendChild(api.el('p', 'empty', T('screen.nenpyo.ovEmpty'))); return; }
           list.forEach(function(r){
             var b = api.el('div', 'show-block');
-            b.appendChild(api.el('div', 'show-label', r.date + '  ' + kindLabel(r.kind)));
+            b.appendChild(api.el('div', 'show-label', (hasDate(r) ? r.date : T('screen.nenpyo.ovNoDate')) + '  ' + kindLabel(r.kind)));
             b.appendChild(api.el('div', 'show-value', r.text));
             if(showFeel && MED_KINDS.indexOf(r.kind) >= 0){
               if(r.feel) b.appendChild(api.el('div', 'show-detail', T('screen.nenpyo.ovFeel') + ': ' + r.feel));

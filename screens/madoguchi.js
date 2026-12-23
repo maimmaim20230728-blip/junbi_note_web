@@ -20,11 +20,24 @@
 
       c.appendChild(api.el('h1', 'scr-title', T('screen.madoguchi.title')));
       c.appendChild(api.el('p', 'hint', T('screen.madoguchi.hint')));
-      var addB = U.btn(api, 'primary wide', T('screen.madoguchi.addBtn'), function(){ openForm(null); });
+      var addB = U.btn(api, 'primary wide', T('screen.madoguchi.addBtn'), function(){ askForm(null); });
       addB.id = 'madoguchi-add';
       c.appendChild(addB);
       var formBox = api.el('div'); formBox.id = 'madoguchi-form'; c.appendChild(formBox);
       var listBox = api.el('div'); listBox.id = 'madoguchi-list'; c.appendChild(listBox);
+      var openId = null, changed = null;   // いま開いている欄(新しく足す欄は '')と、字を変えたかを調べる関数
+
+      /* 「足す」やカードを押したとき: 書きかけのまま別の欄を開くと字が消えるので、先に確かめる。
+         同じ欄をもう一度押したときは開き直さない(字はそのまま)。変えていなければ聞かない */
+      function askForm(row, after){
+        function go(){ openForm(row); if(after) after(); }
+        if(formBox.firstChild && changed && changed()){
+          if(openId === (row ? row.id : '')){ if(after) after(); return; }
+          api.ask(T('common.discardOpen'), function(ok){ if(ok) go(); }, false);
+          return;
+        }
+        go();
+      }
 
       /* 開く(dr = 書きかけから戻すときの中身) */
       function openForm(row, dr){
@@ -55,6 +68,8 @@
         next.addEventListener('change', keep);
         check.addEventListener('change', keep);
         function close(){ formBox.textContent = ''; api.remove(DRAFT); }
+        openId = isNew ? '' : row.id;
+        changed = function(){ return FIELDS.some(function(k){ return String(ctrls[k].value || '') !== init[k]; }); };
         card.appendChild(U.field(api, T('screen.madoguchi.name'), name));
         card.appendChild(U.field(api, T('screen.madoguchi.person'), person));
         card.appendChild(U.field(api, T('screen.madoguchi.next'), next));
@@ -118,7 +133,7 @@
           line(card, T('screen.madoguchi.told'), r.told);
           line(card, T('screen.madoguchi.promise'), r.promise);
           line(card, T('screen.madoguchi.check'), r.check);
-          api.Tap.bind(card, function(){ openForm(r); try{ formBox.scrollIntoView(); }catch(_){} });
+          api.Tap.bind(card, function(){ askForm(r, function(){ try{ formBox.scrollIntoView(); }catch(_){} }); });
           listBox.appendChild(card);
         });
       }

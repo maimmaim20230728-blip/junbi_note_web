@@ -318,6 +318,12 @@ input::placeholder, textarea::placeholder{ color:var(--sub); opacity:1; }
 .photo-row{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; width:100%; max-width:420px; margin-top:12px; }
 .photo-file{ display:none; }
 
+/* ホームの「つぎの 予約」(押すと窓口の画面)。日付は まわりが右から左でも崩れないように */
+.btn.next-appt{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:0 6px; min-height:52px; padding:8px 12px; margin:10px 0; }
+.next-date{ unicode-bidi:isolate; }
+.span-chips{ margin-bottom:12px; }
+.ov-date{ unicode-bidi:isolate; white-space:nowrap; }
+
 /* はじめての つかいかた(app.js openGuide・2026-09-30)。🔴この節はファイルの最後に置く(patch_guide.js がここから最後までを写す)。
    ほかの重ねた画面より上・確かめの窓より下。ボタンは下に固定した帯(地の色つき=長いページでも本文が透けない) */
 .ov.guide-ov{ z-index:350; padding-bottom:calc(128px + env(safe-area-inset-bottom)); }

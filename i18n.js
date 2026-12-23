@@ -23,6 +23,7 @@ var ja = {
     show:'相手に 見せる', showClose:'とじる(自分の 画面に もどる)',
     showBigger:'もっと 大きく', showNormal:'ふつうの 大きさ',
     backConfirm:'書いたことは まだ ほぞんしていません。すてて もどりますか?',
+    discardOpen:'書いた ことは まだ ほぞんして いません。すてて べつの 欄を ひらきますか?',
     photo: {
       camera:'カメラで とる', roll:'しゃしんから えらぶ',
       cropTitle:'しゃしんを 切りとる', cropHint:'ゆびで うごかすか、やじるしで あわせて、スライダーで 大きさを かえます。',
@@ -67,7 +68,7 @@ var ja = {
       '下の「1枚」を おすと、たまった ことが ならびます。「▲ うえへ」「▼ したへ」で 大事な 順に します。「なおす」で 書きなおしたり けしたり できます。\n「見せる 数」で 3〜5 を えらんで「相手に 見せる」を おすと、上から その 数だけ 大きな 字で 出ます。\nもどるときは「とじる(自分の 画面に もどる)」を おします。',
       '窓口から もどったら、「1枚」の「窓口の あとに つける(言えた / 言えなかった)」を おします。\n言えた ことは「言えた」を おすと、下の「言えた こと」に うつります。\n言えなかった ことは そのまま のこり、次回の 1枚に なります。おわったら「つけおわる」を おします。',
       'はじめて 行く ところには、ホームの「はじめて 行くときの 1枚」が 使えます。\n「こまっている 場面」「いつから」「体と 気持ちの 変化」「して ほしいこと」の 4つを 書きます。ぜんぶ 書かなくても だいじょうぶです。\n「ほぞんする」で のこし、「相手に 見せる」で そのまま 見せられます。',
-      '「年表」は「できごとを たす」で、受診・言われた病名・薬・出来事を 書きます。日づけの 順に ならび、相手に 見せる しゅるいは 自分で えらべます。\n「窓口」は「窓口を たす」で、担当者・次の 予約・言われた こと・約束を 窓口ごとに 書きます。\n「くすり」は「薬を たす」で、いま 出ている 薬の 名前を ならべて おきます。',
+      '「年表」は「できごとを たす」で、受診・言われた病名・薬・出来事を 書きます。日づけの 順に ならび、相手に 見せる しゅるいは 自分で えらべます。\n「窓口」は「窓口を たす」で、担当者・次の 予約・言われた こと・約束を 窓口ごとに 書きます。\n「くすり」は「薬を たす」で、いま 出ている 薬の 名前を ならべて おきます。\n相手に 見せる 期間は「ぜんぶ」か「直近1年だけ」を えらべます。「次の 予約」を 入れると、ホームに つぎの 日づけが 出ます。',
       '書いた ことは すべて この 端末の 中だけに ほぞんされ、どこにも 送られません。登録も いりません。\nスマホを かえるときは、「せってい」の「かきだす」で ファイルを のこし、あたらしい スマホで「よみこむ」を おします。\nだれかに 見られたく ない ときは、右上の「× とじる」を おすと、すぐに 別の ページに うつれます。',
       '「せってい」で「もじの大きさ」(ふつう・大きい・とても大きい)や「いろ」(みどり・みずいろ・しろ・くろ)を かえられます。\nことばは 右上の「Language」で えらべます。\nこの 案内は「せってい」の「つかいかた」の「もういちど 見る」で、いつでも もう一度 見られます。'
     ]
@@ -91,6 +92,7 @@ var ja = {
       kusuriBtn:'薬の 一覧',
       nenpyoBtn:'年表',
       madoBtn:'窓口ごとの 記録',
+      nextAppt:'つぎの 予約: {d}',
       guideLink:'制度の ことは「困りごと制度ガイド」へ(外部サイト)',
       disclaimer:'このノートは 手帳では ありません。医療的な 判断や 診断は しません。あぶない ときは 119 か 110、または 窓口へ。',
       exitHint:'右上の「× とじる」で すぐに 別の ページに うつれます。'
@@ -138,6 +140,9 @@ var ja = {
       rangeTitle:'相手に 見せる 範囲(しゅるい)',
       rangeHint:'はじめは 最小限です。見せたい しゅるいだけ 選んでください。',
       rangeFeel:'薬の「実感・様子」も 見せる',
+      spanLabel:'相手に 見せる 期間', spanAll:'ぜんぶ', spanYear:'直近1年だけ',
+      ovYearNote:'直近1年（{d}以降）の経過です。これより前のことは含んでいません。',
+      ovNoDate:'日付なし',
       empty:'まだ ありません。',
       medWarn:'薬の ことは 自分の 判断で やめたり 量を かえたり しないで ください。',
       ovHead:'これまでの経過',
@@ -191,6 +196,7 @@ var en = {
     show:'Show to the other person', showClose:'Close (back to my screen)',
     showBigger:'Larger text', showNormal:'Normal size',
     backConfirm:'What you wrote is not saved yet. Discard it and go back?',
+    discardOpen:'What you wrote is not saved yet. Discard it and open another one?',
     photo: {
       camera:'Take a photo', roll:'Choose from photos',
       cropTitle:'Crop the photo', cropHint:'Drag with a finger or use the arrows, then change the size with the slider.',
@@ -233,7 +239,7 @@ var en = {
       'Tap "Sheet" at the bottom to see what you collected. Use "▲ Up" and "▼ Down" to put it in order of importance. "Edit" lets you rewrite or delete an item.\nChoose 3 to 5 under "How many to show", then tap "Show to the other person" to show that many from the top in large letters.\nTo go back, tap "Close (back to my screen)".',
       'When you are back from the visit, tap "After the visit: mark said / not said" on the "Sheet".\nTap "Said" for things you said. They move to "Things I said" below.\nThings you could not say stay as they are, ready for next time. When you are done, tap "Finish marking".',
       'For a place you visit for the first time, use "Sheet for a first visit" on Home.\nFill in four fields: "Situations I struggle with", "Since when", "Changes in body and mood" and "What I would like". You do not have to fill in everything.\nTap "Save" to keep it, and "Show to the other person" to show it as it is.',
-      '"Timeline": tap "Add an entry" to write visits, condition names you were told, medicines and events. They are sorted by date, and you choose which types to show the other person.\n"Offices": tap "Add an office" to write the contact person, next appointment, what they said and promises for each place.\n"Medicines": tap "Add a medicine" to list the medicines currently prescribed.',
+      '"Timeline": tap "Add an entry" to write visits, condition names you were told, medicines and events. They are sorted by date, and you choose which types to show the other person.\n"Offices": tap "Add an office" to write the contact person, next appointment, what they said and promises for each place.\n"Medicines": tap "Add a medicine" to list the medicines currently prescribed.\nYou can show "Everything" or "Last year only". If you enter a "Next appointment", its date appears on Home.',
       'Everything you write is stored only on this device. Nothing is sent anywhere, and no sign-up is needed.\nWhen you change phones, tap "Export" in "Settings" to save a file, then tap "Import" on the new phone.\nIf you do not want someone to see the screen, tap "× Close" at the top right to move to another page right away.',
       'In "Settings" you can change "Text size" (Normal, Large, Very large) and "Color" (Green, Light blue, White, Black).\nChoose the language with "Language" at the top right.\nYou can see this guide again at any time with "Show again" next to "How to use" in "Settings".'
     ]
@@ -257,6 +263,7 @@ var en = {
       kusuriBtn:'Medicine list',
       nenpyoBtn:'Timeline',
       madoBtn:'Notes per office',
+      nextAppt:'Next appointment: {d}',
       guideLink:'For public support systems, see the "Japan Support Guide" (external site, in Japanese and English)',
       disclaimer:'This note is not an official certificate. It does not make medical judgments or diagnoses. In danger, call 119 or 110 (Japan), or contact a help desk.',
       exitHint:'"× Close" at the top right moves to another page right away.'
@@ -304,6 +311,9 @@ var en = {
       rangeTitle:'What to show the other person (types)',
       rangeHint:'Minimal by default. Choose only the types you want to show.',
       rangeFeel:'Also show "how I felt / how it looked" for medicines',
+      spanLabel:'Period to show', spanAll:'Everything', spanYear:'Last year only',
+      ovYearNote:'This covers only the past year (from {d}). Earlier history is not included.',
+      ovNoDate:'No date',
       empty:'Nothing yet.',
       medWarn:'Do not stop or change the amount of a medicine on your own.',
       ovHead:'History so far',
@@ -462,7 +472,7 @@ TBL.de = mergeDeep(JSON.parse(JSON.stringify(en)), {
       "Tippen Sie unten auf „Blatt“, um das Gesammelte zu sehen. Mit „▲ Nach oben“ und „▼ Nach unten“ ordnen Sie es nach Wichtigkeit. Mit „Bearbeiten“ können Sie einen Eintrag ändern oder löschen.\nWählen Sie bei „Anzahl zum Zeigen“ 3 bis 5 und tippen Sie auf „Dem Gegenüber zeigen“. Dann erscheinen so viele Einträge von oben in großer Schrift.\nZurück geht es mit „Schließen (zurück zu meiner Ansicht)“.",
       "Wenn Sie vom Termin zurück sind, tippen Sie im „Blatt“ auf „Nach dem Termin eintragen (gesagt / nicht gesagt)“.\nTippen Sie bei allem, was Sie gesagt haben, auf „Gesagt“. Es wandert nach unten zu „Das habe ich gesagt“.\nWas Sie nicht sagen konnten, bleibt stehen und ist beim nächsten Mal wieder dabei. Zum Schluss tippen Sie auf „Eintragen beenden“.",
       "Für eine Stelle, zu der Sie zum ersten Mal gehen, gibt es unter „Start“ das „Blatt für den ersten Besuch“.\nSie füllen vier Felder aus: „Situationen, die mir schwerfallen“, „Seit wann“, „Veränderungen bei Körper und Gefühlen“ und „Was ich mir wünsche“. Sie müssen nicht alles ausfüllen.\nMit „Speichern“ heben Sie es auf, mit „Dem Gegenüber zeigen“ zeigen Sie es direkt.",
-      "„Chronik“: Mit „Eintrag hinzufügen“ schreiben Sie Arztbesuche, genannte Krankheitsnamen, Medikamente und Ereignisse auf. Sie werden nach Datum geordnet, und Sie wählen selbst, welche Arten das Gegenüber sieht.\n„Stellen“: Mit „Anlaufstelle hinzufügen“ notieren Sie je Stelle Ansprechperson, nächsten Termin, was Ihnen gesagt wurde und Vereinbarungen.\n„Arznei“: Mit „Medikament hinzufügen“ führen Sie eine Liste der Medikamente, die Ihnen gerade verschrieben sind.",
+      "„Chronik“: Mit „Eintrag hinzufügen“ schreiben Sie Arztbesuche, genannte Krankheitsnamen, Medikamente und Ereignisse auf. Sie werden nach Datum geordnet, und Sie wählen selbst, welche Arten das Gegenüber sieht.\n„Stellen“: Mit „Anlaufstelle hinzufügen“ notieren Sie je Stelle Ansprechperson, nächsten Termin, was Ihnen gesagt wurde und Vereinbarungen.\n„Arznei“: Mit „Medikament hinzufügen“ führen Sie eine Liste der Medikamente, die Ihnen gerade verschrieben sind.\nSie können „Alles“ oder „Nur das letzte Jahr“ zeigen. Steht bei „Nächster Termin“ ein Datum, erscheint es auf der Startseite.",
       "Alles, was Sie schreiben, wird nur auf diesem Gerät gespeichert. Nichts wird irgendwohin gesendet, und Sie brauchen keine Anmeldung.\nWenn Sie das Telefon wechseln, tippen Sie unter „Optionen“ auf „Exportieren“, um eine Datei zu sichern, und auf dem neuen Telefon auf „Importieren“.\nWenn niemand mitlesen soll, wechseln Sie mit „× Schließen“ oben rechts sofort zu einer anderen Seite.",
       "Unter „Optionen“ ändern Sie die „Schriftgröße“ (Normal, Groß, Sehr groß) und die „Farbe“ (Grün, Hellblau, Weiß, Schwarz).\nDie Sprache wählen Sie oben rechts bei „Language“.\nDiese Anleitung sehen Sie jederzeit wieder: unter „Optionen“ bei „Anleitung“ mit „Noch einmal ansehen“."
     ]
@@ -717,7 +727,7 @@ TBL.fr = mergeDeep(JSON.parse(JSON.stringify(en)), {
       "Touchez « Fiche » en bas pour voir ce que vous avez noté. Classez par importance avec « ▲ Monter » et « ▼ Descendre ». « Modifier » permet de réécrire ou d'effacer une ligne.\nChoisissez 3 à 5 dans « Nombre à montrer », puis touchez « Montrer à votre interlocuteur » : ce nombre de lignes s'affiche à partir du haut, en grands caractères.\nPour revenir, touchez « Fermer (retour à mon écran) ».",
       "De retour du rendez-vous, touchez « Après le rendez-vous : marquer (dit / pas dit) » dans la « Fiche ».\nTouchez « Dit » pour ce que vous avez dit : la ligne passe dans « Ce que j'ai dit » plus bas.\nCe que vous n'avez pas pu dire reste en place pour la prochaine fois. À la fin, touchez « Terminer ».",
       "Pour un lieu où vous allez pour la première fois, utilisez « Fiche pour un premier rendez-vous » dans Accueil.\nRemplissez quatre champs : « Situations difficiles », « Depuis quand », « Changements dans le corps et le moral » et « Ce que je souhaite ». Pas besoin de tout remplir.\n« Enregistrer » la garde, « Montrer à votre interlocuteur » la montre telle quelle.",
-      "« Chronologie » : avec « Ajouter une entrée », notez consultations, noms de maladie annoncés, médicaments et événements. Ils sont classés par date, et vous choisissez les types montrés.\n« Lieux » : avec « Ajouter un lieu », notez pour chaque lieu la personne référente, le prochain rendez-vous, ce qu'on vous a dit et ce qui a été convenu.\n« Médicaments » : avec « Ajouter un médicament », gardez la liste des médicaments prescrits en ce moment.",
+      "« Chronologie » : avec « Ajouter une entrée », notez consultations, noms de maladie annoncés, médicaments et événements. Ils sont classés par date, et vous choisissez les types montrés.\n« Lieux » : avec « Ajouter un lieu », notez pour chaque lieu la personne référente, le prochain rendez-vous, ce qu'on vous a dit et ce qui a été convenu.\n« Médicaments » : avec « Ajouter un médicament », gardez la liste des médicaments prescrits en ce moment.\nVous pouvez montrer « Tout » ou « La dernière année seulement ». Si vous saisissez un « Prochain rendez-vous », sa date s'affiche à l'accueil.",
       "Tout ce que vous écrivez reste uniquement sur cet appareil. Rien n'est envoyé ailleurs et aucune inscription n'est nécessaire.\nPour changer de téléphone, touchez « Exporter » dans « Réglages » pour enregistrer un fichier, puis « Importer » sur le nouveau téléphone.\nSi vous ne voulez pas que quelqu'un voie l'écran, « × Fermer » en haut à droite passe tout de suite à une autre page.",
       "Dans « Réglages », vous pouvez changer la « Taille du texte » (Normale, Grande, Très grande) et la « Couleur » (Vert, Bleu clair, Blanc, Noir).\nChoisissez la langue avec « Language » en haut à droite.\nVous pouvez revoir ce guide à tout moment avec « Revoir », à la ligne « Mode d'emploi » des « Réglages »."
     ]
@@ -972,7 +982,7 @@ TBL.es = mergeDeep(JSON.parse(JSON.stringify(en)), {
       "Al tocar «Hoja» abajo, aparece lo reunido. Con «▲ Subir» y «▼ Bajar» se ordena por importancia. Con «Editar» se puede reescribir o borrar.\nElegir de 3 a 5 en «Cuántas mostrar» y tocar «Mostrar a la otra persona»: aparecen esas primeras en letra grande.\nPara volver, tocar «Cerrar (volver a mi pantalla)».",
       "Al volver de la consulta, tocar «Después de la consulta: marcar (se dijo / no se dijo)» en la «Hoja».\nTocar «Se dijo» en lo que se pudo decir: pasa abajo a «Lo que se dijo».\nLo que no se pudo decir se queda para la próxima vez. Al terminar, tocar «Terminar de marcar».",
       "Para un lugar al que se va por primera vez, está «Hoja para la primera consulta» en Inicio.\nSe rellenan cuatro campos: «Situaciones difíciles», «Desde cuándo», «Cambios en el cuerpo y en el ánimo» y «Lo que se desea pedir». No hace falta rellenarlo todo.\n«Guardar» la conserva y «Mostrar a la otra persona» la muestra tal cual.",
-      "«Cronología»: con «Añadir una entrada» se anotan consultas, nombres de enfermedad comunicados, medicamentos y acontecimientos. Se ordenan por fecha y se elige qué tipos mostrar.\n«Centros»: con «Añadir un centro» se anotan, por cada centro, la persona que atiende, la próxima cita, lo que dijeron y los acuerdos.\n«Medicamentos»: con «Añadir un medicamento» se guarda la lista de los medicamentos recetados ahora.",
+      "«Cronología»: con «Añadir una entrada» se anotan consultas, nombres de enfermedad comunicados, medicamentos y acontecimientos. Se ordenan por fecha y se elige qué tipos mostrar.\n«Centros»: con «Añadir un centro» se anotan, por cada centro, la persona que atiende, la próxima cita, lo que dijeron y los acuerdos.\n«Medicamentos»: con «Añadir un medicamento» se guarda la lista de los medicamentos recetados ahora.\nPuede mostrar «Todo» o «Solo el último año». Si escribe una «Próxima cita», su fecha aparece en Inicio.",
       "Todo lo que se escribe se guarda solo en este dispositivo. No se envía a ningún lugar y no hace falta registrarse.\nAl cambiar de teléfono, tocar «Exportar» en «Ajustes» para guardar un archivo y luego «Importar» en el teléfono nuevo.\nSi no se quiere que alguien vea la pantalla, «× Cerrar», arriba a la derecha, lleva enseguida a otra página.",
       "En «Ajustes» se puede cambiar el «Tamaño del texto» (Normal, Grande, Muy grande) y el «Color» (Verde, Azul claro, Blanco, Negro).\nEl idioma se elige en «Language», arriba a la derecha.\nEsta guía se puede ver de nuevo en cualquier momento con «Ver de nuevo», en la fila «Cómo se usa» de «Ajustes»."
     ]
@@ -1227,7 +1237,7 @@ TBL.it = mergeDeep(JSON.parse(JSON.stringify(en)), {
       "Tocchi «Foglio» in basso per vedere ciò che ha raccolto. Con «▲ Su» e «▼ Giù» lo ordina per importanza. Con «Modifica» può riscrivere o cancellare una voce.\nScelga da 3 a 5 in «Quante mostrarne» e tocchi «Mostra all'altra persona»: compaiono le prime voci, in caratteri grandi.\nPer tornare, tocchi «Chiudi (torna alla mia schermata)».",
       "Al ritorno dall'incontro, tocchi «Dopo l'incontro: segna detto / non detto» nel «Foglio».\nTocchi «Detto» per ciò che ha detto: passa sotto, in «Cose dette».\nCiò che non ha potuto dire resta dov'è, pronto per la volta successiva. Alla fine tocchi «Termina».",
       "Per un luogo dove va per la prima volta, in Home c'è «Foglio primo incontro».\nCompili quattro campi: «Situazioni di difficoltà», «Da quando», «Cambiamenti nel corpo e nell'umore» e «Cosa vorrei». Non serve compilare tutto.\nCon «Salva» lo conserva, con «Mostra all'altra persona» lo mostra così com'è.",
-      "«Cronologia»: con «Aggiungi un evento» annota visite, nomi di malattia comunicati, farmaci ed eventi. Sono in ordine di data e sceglie Lei quali tipi mostrare.\n«Sportelli»: con «Aggiungi uno sportello» annota per ogni sportello il referente, il prossimo appuntamento, cosa le hanno detto e gli impegni presi.\n«Farmaci»: con «Aggiungi un farmaco» tiene l'elenco dei farmaci prescritti ora.",
+      "«Cronologia»: con «Aggiungi un evento» annota visite, nomi di malattia comunicati, farmaci ed eventi. Sono in ordine di data e sceglie Lei quali tipi mostrare.\n«Sportelli»: con «Aggiungi uno sportello» annota per ogni sportello il referente, il prossimo appuntamento, cosa le hanno detto e gli impegni presi.\n«Farmaci»: con «Aggiungi un farmaco» tiene l'elenco dei farmaci prescritti ora.\nPuò mostrare «Tutto» o «Solo l'ultimo anno». Se inserisce un «Prossimo appuntamento», la data compare nella Home.",
       "Tutto ciò che scrive resta solo su questo dispositivo. Non viene inviato da nessuna parte e non serve registrarsi.\nQuando cambia telefono, tocchi «Esporta» in «Impostazioni» per salvare un file, poi «Importa» sul nuovo telefono.\nSe non vuole che qualcuno veda lo schermo, «× Chiudi» in alto a destra porta subito a un'altra pagina.",
       "In «Impostazioni» può cambiare la «Dimensione del testo» (Normale, Grande, Molto grande) e il «Colore» (Verde, Azzurro, Bianco, Nero).\nLa lingua si sceglie con «Language» in alto a destra.\nPuò rivedere questa guida in qualsiasi momento con «Rivedi», nella riga «Come si usa» delle «Impostazioni»."
     ]
@@ -1482,7 +1492,7 @@ TBL.pt = mergeDeep(JSON.parse(JSON.stringify(en)), {
       "Ao tocar em «Folha», em baixo, aparece o que se juntou. Com «▲ Para cima» e «▼ Para baixo» ordena-se por importância. Com «Corrigir» pode-se reescrever ou apagar.\nEscolher de 3 a 5 em «Quantos mostrar» e tocar em «Mostrar à outra pessoa»: aparecem os primeiros, em letra grande.\nPara voltar, tocar em «Fechar (voltar à minha página)».",
       "Ao voltar do atendimento, tocar em «Depois do atendimento: marcar (dito / não dito)» na «Folha».\nTocar em «Dito» no que se conseguiu dizer: passa para «Coisas ditas», mais abaixo.\nO que não se disse fica onde está, para a próxima vez. No fim, tocar em «Terminar de marcar».",
       "Para um lugar aonde se vai pela primeira vez, há a «Folha para a primeira vez» no Início.\nPreenchem-se quatro campos: «Situações de dificuldade», «Desde quando», «Mudanças no corpo e no estado de ânimo» e «O que gostaria de pedir». Não é preciso preencher tudo.\n«Guardar» guarda-a e «Mostrar à outra pessoa» mostra-a tal como está.",
-      "«Cronologia»: com «Adicionar um acontecimento» anotam-se consultas, nomes de doença comunicados, medicamentos e acontecimentos. Ficam por ordem de data e escolhe-se que tipos mostrar.\n«Locais»: com «Adicionar um local» anotam-se, para cada local, a pessoa responsável, a próxima data marcada, o que foi dito e o que ficou combinado.\n«Medicamentos»: com «Adicionar medicamento» guarda-se a lista dos medicamentos receitados agora.",
+      "«Cronologia»: com «Adicionar um acontecimento» anotam-se consultas, nomes de doença comunicados, medicamentos e acontecimentos. Ficam por ordem de data e escolhe-se que tipos mostrar.\n«Locais»: com «Adicionar um local» anotam-se, para cada local, a pessoa responsável, a próxima data marcada, o que foi dito e o que ficou combinado.\n«Medicamentos»: com «Adicionar medicamento» guarda-se a lista dos medicamentos receitados agora.\nPode mostrar \"Tudo\" ou \"Só o último ano\". Se preencher a \"Próxima data marcada\", a data aparece no Início.",
       "Tudo o que se escreve fica guardado só neste aparelho. Nada é enviado para fora e não é preciso criar conta.\nAo mudar de aparelho, tocar em «Exportar» nas «Configurações» para guardar um arquivo e depois em «Importar» no aparelho novo.\nSe não quiser que outra pessoa veja o que escreveu, «× Fechar», no canto superior direito, leva logo a outra página.",
       "Nas «Configurações» pode-se mudar o «Tamanho do texto» (Normal, Grande, Muito grande) e a «Cor» (Verde, Azul-claro, Branco, Preto).\nO idioma escolhe-se em «Language», no canto superior direito.\nEste guia pode ser visto de novo a qualquer momento com «Ver de novo», na linha «Como usar» das «Configurações»."
     ]
@@ -1737,7 +1747,7 @@ TBL.nl = mergeDeep(JSON.parse(JSON.stringify(en)), {
       "Tik onderaan op \"Blad\" om te zien wat u hebt verzameld. Met \"▲ Omhoog\" en \"▼ Omlaag\" zet u het op volgorde van belang. Met \"Bewerken\" kunt u iets herschrijven of wissen.\nKies 3 tot 5 bij \"Aantal om te tonen\" en tik op \"Aan de ander laten zien\": dan verschijnen de bovenste in grote letters.\nTerug gaat met \"Sluiten (terug naar mijn scherm)\".",
       "Terug van de afspraak tikt u op het \"Blad\" op \"Na afloop aanvinken (gezegd / niet gezegd)\".\nTik op \"Gezegd\" bij wat u hebt gezegd. Het gaat naar \"Wat ik heb gezegd\" hieronder.\nWat u niet kon zeggen, blijft staan voor de volgende keer. Tik tot slot op \"Klaar met aanvinken\".",
       "Voor een plek waar u voor het eerst heen gaat, is er op Home het \"Blad voor een eerste bezoek\".\nU vult vier vakken in: \"Situaties waar ik moeite mee heb\", \"Sinds wanneer\", \"Veranderingen in lichaam en gevoel\" en \"Wat ik graag zou willen\". U hoeft niet alles in te vullen.\nMet \"Opslaan\" bewaart u het, met \"Aan de ander laten zien\" laat u het meteen zien.",
-      "\"Tijdlijn\": met \"Gebeurtenis toevoegen\" noteert u consulten, genoemde ziektenamen, medicijnen en gebeurtenissen. Ze staan op datum en u kiest zelf welke soorten de ander ziet.\n\"Loketten\": met \"Loket toevoegen\" noteert u per loket de contactpersoon, de volgende afspraak, wat er gezegd is en wat is afgesproken.\n\"Medicijnen\": met \"Medicijn toevoegen\" houdt u een lijst bij van de medicijnen die u nu voorgeschreven krijgt.",
+      "\"Tijdlijn\": met \"Gebeurtenis toevoegen\" noteert u consulten, genoemde ziektenamen, medicijnen en gebeurtenissen. Ze staan op datum en u kiest zelf welke soorten de ander ziet.\n\"Loketten\": met \"Loket toevoegen\" noteert u per loket de contactpersoon, de volgende afspraak, wat er gezegd is en wat is afgesproken.\n\"Medicijnen\": met \"Medicijn toevoegen\" houdt u een lijst bij van de medicijnen die u nu voorgeschreven krijgt.\nU kunt \"Alles\" of \"Alleen het laatste jaar\" tonen. Vult u een \"Volgende afspraak\" in, dan staat de datum op de startpagina.",
       "Alles wat u schrijft, wordt alleen op dit apparaat bewaard. Er wordt niets verstuurd en u hoeft zich niet aan te melden.\nBij een andere telefoon tikt u in \"Instellingen\" op \"Exporteren\" om een bestand te bewaren, en op de nieuwe telefoon op \"Importeren\".\nWilt u niet dat iemand meekijkt, dan gaat u met \"× Sluiten\" rechtsboven meteen naar een andere pagina.",
       "In \"Instellingen\" kunt u de \"Tekstgrootte\" (Normaal, Groot, Heel groot) en de \"Kleur\" (Groen, Lichtblauw, Wit, Zwart) veranderen.\nDe taal kiest u rechtsboven bij \"Language\".\nDeze uitleg ziet u altijd opnieuw via \"Nog eens bekijken\" bij \"Zo werkt het\" in \"Instellingen\"."
     ]
@@ -1992,7 +2002,7 @@ TBL.sv = mergeDeep(JSON.parse(JSON.stringify(en)), {
       "Tryck på ”Bladet” längst ner för att se det du samlat. Med ”▲ Upp” och ”▼ Ner” ordnar du efter vad som är viktigast. Med ”Ändra” kan du skriva om eller ta bort.\nVälj 3 till 5 under ”Antal att visa” och tryck på ”Visa för den du träffar”. Då visas så många uppifrån med stor text.\nTillbaka kommer du med ”Stäng (tillbaka till min skärm)”.",
       "När du är tillbaka från besöket trycker du på ”Efter besöket: markera sagt / inte sagt” på ”Bladet”.\nTryck på ”Sagt” för det du sa. Det flyttas ner till ”Det jag har sagt”.\nDet du inte kunde säga ligger kvar till nästa gång. Tryck sist på ”Klar med markering”.",
       "För ett ställe du besöker för första gången finns ”Blad för första besöket” på Hem.\nDu fyller i fyra fält: ”Situationer som är svåra”, ”Sedan när”, ”Förändringar i kropp och känslor” och ”Det jag önskar”. Du behöver inte fylla i allt.\nMed ”Spara” sparar du det och med ”Visa för den du träffar” visar du det direkt.",
-      "”Tidslinje”: med ”Lägg till en händelse” skriver du besök, angivna sjukdomsnamn, mediciner och händelser. De ordnas efter datum och du väljer själv vilka typer som visas.\n”Kontakter”: med ”Lägg till ett ställe” skriver du för varje ställe kontaktperson, nästa besökstid, det de sa och överenskommelser.\n”Mediciner”: med ”Lägg till en medicin” har du en lista över de mediciner du har utskrivna nu.",
+      "”Tidslinje”: med ”Lägg till en händelse” skriver du besök, angivna sjukdomsnamn, mediciner och händelser. De ordnas efter datum och du väljer själv vilka typer som visas.\n”Kontakter”: med ”Lägg till ett ställe” skriver du för varje ställe kontaktperson, nästa besökstid, det de sa och överenskommelser.\n”Mediciner”: med ”Lägg till en medicin” har du en lista över de mediciner du har utskrivna nu.\nDu kan visa ”Allt” eller ”Bara senaste året”. Skriver du in ”Nästa besökstid” visas datumet på startsidan.",
       "Allt du skriver sparas bara på den här enheten. Inget skickas någonstans och du behöver inget konto.\nNär du byter telefon trycker du på ”Exportera” under ”Inställningar” för att spara en fil och sedan på ”Importera” i den nya telefonen.\nOm du inte vill att någon ska se skärmen går du med ”× Stäng” uppe till höger direkt till en annan sida.",
       "Under ”Inställningar” kan du ändra ”Textstorlek” (Normal, Stor, Mycket stor) och ”Färg” (Grön, Ljusblå, Vit, Svart).\nSpråket väljer du uppe till höger under ”Language”.\nDen här guiden kan du se igen när som helst med ”Visa igen” vid ”Så används appen” under ”Inställningar”."
     ]
@@ -2247,7 +2257,7 @@ TBL.ko = mergeDeep(JSON.parse(JSON.stringify(en)), {
       "아래의 \"한 장\"을 누르면 모아 둔 것이 나와요. \"▲ 위로\" \"▼ 아래로\"로 중요한 순서로 놓아요. \"고치기\"로 다시 쓰거나 지울 수 있어요.\n\"보여 줄 개수\"에서 3~5를 고르고 \"상대에게 보여 주기\"를 누르면, 위에서부터 그 개수만큼 큰 글자로 나와요.\n돌아갈 때는 \"닫기 (내 화면으로 돌아가기)\"를 눌러요.",
       "창구에서 돌아오면 \"한 장\"의 \"창구에 다녀와서 표시하기 (말했어요 / 말하지 못했어요)\"를 눌러요.\n말한 것은 \"말했어요\"를 누르면 아래의 \"말한 것\"으로 옮겨져요.\n말하지 못한 것은 그대로 남아 다음번 한 장이 돼요. 다 하면 \"표시 마치기\"를 눌러요.",
       "처음 가는 곳에는 홈의 \"처음 갈 때의 한 장\"을 쓸 수 있어요.\n\"곤란한 장면\" \"언제부터\" \"몸과 마음의 변화\" \"해 주었으면 하는 것\" 네 가지를 적어요. 다 적지 않아도 괜찮아요.\n\"저장하기\"로 남기고, \"상대에게 보여 주기\"로 그대로 보여 줄 수 있어요.",
-      "\"연표\"는 \"일어난 일 추가\"로 진료 · 들은 병명 · 약 · 일어난 일을 적어요. 날짜순으로 놓이고, 상대에게 보여 줄 종류는 직접 고를 수 있어요.\n\"창구\"는 \"창구 추가\"로 창구마다 담당자 · 다음 예약 · 들은 말 · 약속을 적어요.\n\"약\"은 \"약 추가\"로 지금 처방받은 약 이름을 모아 둬요.",
+      "\"연표\"는 \"일어난 일 추가\"로 진료 · 들은 병명 · 약 · 일어난 일을 적어요. 날짜순으로 놓이고, 상대에게 보여 줄 종류는 직접 고를 수 있어요.\n\"창구\"는 \"창구 추가\"로 창구마다 담당자 · 다음 예약 · 들은 말 · 약속을 적어요.\n\"약\"은 \"약 추가\"로 지금 처방받은 약 이름을 모아 둬요.\n\"전체\" 또는 \"최근 1년만\"을 골라 보여 줄 수 있어요. \"다음 예약\"을 적으면 홈에 그 날짜가 나와요.",
       "적은 내용은 모두 이 기기 안에만 저장되고, 어디에도 보내지 않아요. 가입도 필요 없어요.\n휴대폰을 바꿀 때는 \"설정\"의 \"내보내기\"로 파일을 남기고, 새 휴대폰에서 \"불러오기\"를 눌러요.\n다른 사람이 보면 곤란할 때는 오른쪽 위의 \"× 닫기\"를 누르면 바로 다른 페이지로 넘어가요.",
       "\"설정\"에서 \"글자 크기\"(보통 · 크게 · 아주 크게)와 \"색\"(초록 · 하늘색 · 흰색 · 검정)을 바꿀 수 있어요.\n언어는 오른쪽 위의 \"Language\"에서 골라요.\n이 안내는 \"설정\"의 \"사용 방법\"에서 \"다시 보기\"를 누르면 언제든 다시 볼 수 있어요."
     ]
@@ -2502,7 +2512,7 @@ TBL.zh = mergeDeep(JSON.parse(JSON.stringify(en)), {
       "点下方的“一页”，就能看到积累的内容。用“▲ 上移”“▼ 下移”按重要程度排列。点“修改”可以改写或删除。\n在“给对方看的条数”里选 3 到 5，再点“给对方看”，就会从上往下用大字显示这么多条。\n返回时点“关闭（回到自己的画面）”。",
       "从窗口回来后，在“一页”里点“去过窗口后做标记（说出了 / 没说出）”。\n说出的事点“说出了”，就会移到下方的“说出来的事”。\n没说出的事会原样保留，成为下一次的内容。结束后点“标记完毕”。",
       "第一次去的地方，可以用首页的“第一次去时用的一页”。\n填写“感到困扰的情况”“从什么时候开始”“身体和心情的变化”“希望对方做的事”这四项。不必全部填写。\n点“保存”留下来，点“给对方看”就能直接给对方看。",
-      "“年表”：点“添加事件”，记下就诊、被告知的病名、药物和事件。按日期排列，给对方看哪些种类由自己选择。\n“窗口”：点“添加窗口”，按窗口记下负责人、下次预约、对方说的话和约定。\n“药物”：点“添加药物”，把现在开的药名列出来。",
+      "“年表”：点“添加事件”，记下就诊、被告知的病名、药物和事件。按日期排列，给对方看哪些种类由自己选择。\n“窗口”：点“添加窗口”，按窗口记下负责人、下次预约、对方说的话和约定。\n“药物”：点“添加药物”，把现在开的药名列出来。\n可以选择“全部”或“只看最近1年”给对方看。填写“下次预约”后，首页会显示那个日期。",
       "写下的内容全部只保存在这台设备里，不会发送到任何地方，也不需要注册。\n换手机时，在“设置”里点“导出”保存文件，然后在新手机上点“导入”。\n不想被别人看到时，点右上角的“× 关闭”，可以马上切换到别的页面。",
       "在“设置”里可以更改“文字大小”（普通、大、非常大）和“颜色”（绿色、水蓝色、白色、黑色）。\n语言在右上角的“Language”中选择。\n在“设置”的“使用方法”里点“再看一次”，随时可以再看这份说明。"
     ]
@@ -2757,7 +2767,7 @@ TBL.ar = mergeDeep(JSON.parse(JSON.stringify(en)), {
       "اضغط «الورقة» في الأسفل لترى ما جمعته. رتّبه حسب الأهمية بـ«▲ إلى الأعلى» و«▼ إلى الأسفل». ويمكنك بـ«تعديل» إعادة الكتابة أو الحذف.\nاختر من 3 إلى 5 في «عدد ما يُعرض» ثم اضغط «العرض على الشخص الآخر»، فيظهر هذا العدد من الأعلى بخط كبير.\nللرجوع، اضغط «إغلاق (العودة إلى شاشتي)».",
       "عند عودتك من الزيارة، اضغط في «الورقة» على «بعد الزيارة: وضع علامة (قلته / لم أقله)».\nاضغط «قلته» لما قلته، فينتقل إلى «ما قلته» في الأسفل.\nما لم تقله يبقى كما هو للمرة القادمة. وعند الانتهاء اضغط «إنهاء وضع العلامات».",
       "للمكان الذي تذهب إليه أول مرة، استخدم «ورقة الزيارة الأولى» في «الرئيسية».\nاكتب في أربع خانات: «المواقف التي أجد فيها صعوبة» و«منذ متى» و«تغيّرات في الجسم والمشاعر» و«ما أرغب فيه». لا يلزم ملء كل شيء.\nاضغط «حفظ» للاحتفاظ بها، و«العرض على الشخص الآخر» لعرضها كما هي.",
-      "«السجل الزمني»: اضغط «إضافة حدث» لتكتب الزيارات الطبية وأسماء الأمراض المُبلَّغ بها والأدوية والأحداث. تُرتَّب حسب التاريخ، وتختار بنفسك الأنواع التي تُعرض.\n«الجهات»: اضغط «إضافة جهة» لتكتب لكل جهة الشخص المسؤول والموعد القادم وما قيل لك وما اتُّفق عليه.\n«الأدوية»: اضغط «إضافة دواء» لتجمع أسماء الأدوية الموصوفة لك الآن.",
+      "«السجل الزمني»: اضغط «إضافة حدث» لتكتب الزيارات الطبية وأسماء الأمراض المُبلَّغ بها والأدوية والأحداث. تُرتَّب حسب التاريخ، وتختار بنفسك الأنواع التي تُعرض.\n«الجهات»: اضغط «إضافة جهة» لتكتب لكل جهة الشخص المسؤول والموعد القادم وما قيل لك وما اتُّفق عليه.\n«الأدوية»: اضغط «إضافة دواء» لتجمع أسماء الأدوية الموصوفة لك الآن.\nيمكنك عرض «الكل» أو «آخر سنة فقط». إذا أدخلت «الموعد القادم»، يظهر تاريخه في الصفحة الرئيسية.",
       "كل ما تكتبه يُحفظ على هذا الجهاز فقط، ولا يُرسل إلى أي مكان، ولا حاجة إلى تسجيل.\nعند تغيير الهاتف، اضغط «تصدير» في «الإعدادات» لحفظ ملف، ثم اضغط «استيراد» على الهاتف الجديد.\nإذا لم ترغب في أن يرى أحد الشاشة، فزر «× إغلاق» في أعلى الشاشة ينقلك فورًا إلى صفحة أخرى.",
       "في «الإعدادات» يمكنك تغيير «حجم الخط» (عادي، كبير، كبير جدًا) و«اللون» (أخضر، أزرق فاتح، أبيض، أسود).\nاختر اللغة من «Language» في أعلى الشاشة.\nيمكنك رؤية هذا الدليل مرة أخرى في أي وقت بالضغط على «عرض مرة أخرى» في سطر «طريقة الاستخدام» داخل «الإعدادات»."
     ]
@@ -2897,6 +2907,177 @@ TBL.ar = mergeDeep(JSON.parse(JSON.stringify(en)), {
   }
 });
 /* ---- /ar ---- */
+/* 2026-12-23 追加の文言(別の欄を開く前の確かめ・つぎの予約・年表の見せる期間) */
+mergeDeep(TBL.de, {
+  "common": {
+    "discardOpen": "Was Sie geschrieben haben, ist noch nicht gespeichert. Verwerfen und etwas anderes öffnen?"
+  },
+  "screen": {
+    "home": {
+      "nextAppt": "Nächster Termin: {d}"
+    },
+    "nenpyo": {
+      "spanLabel": "Zeitraum zum Zeigen",
+      "spanAll": "Alles",
+      "spanYear": "Nur das letzte Jahr",
+      "ovYearNote": "Nur der Verlauf des letzten Jahres (ab {d}). Früheres ist nicht enthalten.",
+      "ovNoDate": "Ohne Datum"
+    }
+  }
+});
+mergeDeep(TBL.fr, {
+  "common": {
+    "discardOpen": "Ce que vous avez écrit n'est pas encore enregistré. L'abandonner et ouvrir autre chose\u00a0?"
+  },
+  "screen": {
+    "home": {
+      "nextAppt": "Prochain rendez-vous : {d}"
+    },
+    "nenpyo": {
+      "spanLabel": "Période à montrer",
+      "spanAll": "Tout",
+      "spanYear": "La dernière année seulement",
+      "ovYearNote": "Seulement la dernière année (depuis le {d}). Ce qui précède n'est pas inclus.",
+      "ovNoDate": "Sans date"
+    }
+  }
+});
+mergeDeep(TBL.es, {
+  "common": {
+    "discardOpen": "Lo escrito aún no está guardado. ¿Descartarlo y abrir otro?"
+  },
+  "screen": {
+    "home": {
+      "nextAppt": "Próxima cita: {d}"
+    },
+    "nenpyo": {
+      "spanLabel": "Periodo que se muestra",
+      "spanAll": "Todo",
+      "spanYear": "Solo el último año",
+      "ovYearNote": "Solo el recorrido del último año (desde {d}). Lo anterior no está incluido.",
+      "ovNoDate": "Sin fecha"
+    }
+  }
+});
+mergeDeep(TBL.it, {
+  "common": {
+    "discardOpen": "Quanto scritto non è ancora salvato. Scartarlo e aprire un altro campo?"
+  },
+  "screen": {
+    "home": {
+      "nextAppt": "Prossimo appuntamento: {d}"
+    },
+    "nenpyo": {
+      "spanLabel": "Periodo da mostrare",
+      "spanAll": "Tutto",
+      "spanYear": "Solo l'ultimo anno",
+      "ovYearNote": "Solo l'ultimo anno (dal {d}). Ciò che è precedente non è incluso.",
+      "ovNoDate": "Senza data"
+    }
+  }
+});
+mergeDeep(TBL.pt, {
+  "common": {
+    "discardOpen": "O que escreveu ainda não foi guardado. Descartar e abrir outro?"
+  },
+  "screen": {
+    "home": {
+      "nextAppt": "Próxima data marcada: {d}"
+    },
+    "nenpyo": {
+      "spanLabel": "Período a mostrar",
+      "spanAll": "Tudo",
+      "spanYear": "Só o último ano",
+      "ovYearNote": "Apenas o percurso do último ano (desde {d}). O que é anterior não está incluído.",
+      "ovNoDate": "Sem data"
+    }
+  }
+});
+mergeDeep(TBL.nl, {
+  "common": {
+    "discardOpen": "Wat u hebt geschreven, is nog niet opgeslagen. Weggooien en iets anders openen?"
+  },
+  "screen": {
+    "home": {
+      "nextAppt": "Volgende afspraak: {d}"
+    },
+    "nenpyo": {
+      "spanLabel": "Periode om te tonen",
+      "spanAll": "Alles",
+      "spanYear": "Alleen het laatste jaar",
+      "ovYearNote": "Alleen het verloop van het laatste jaar (vanaf {d}). Wat eerder was, staat er niet bij.",
+      "ovNoDate": "Geen datum"
+    }
+  }
+});
+mergeDeep(TBL.sv, {
+  "common": {
+    "discardOpen": "Det du har skrivit är inte sparat än. Vill du slänga det och öppna något annat?"
+  },
+  "screen": {
+    "home": {
+      "nextAppt": "Nästa besökstid: {d}"
+    },
+    "nenpyo": {
+      "spanLabel": "Period att visa",
+      "spanAll": "Allt",
+      "spanYear": "Bara senaste året",
+      "ovYearNote": "Endast det senaste årets förlopp (från {d}). Det som hänt tidigare finns inte med.",
+      "ovNoDate": "Inget datum"
+    }
+  }
+});
+mergeDeep(TBL.ko, {
+  "common": {
+    "discardOpen": "쓴 내용이 아직 저장되지 않았어요. 버리고 다른 칸을 열까요?"
+  },
+  "screen": {
+    "home": {
+      "nextAppt": "다음 예약: {d}"
+    },
+    "nenpyo": {
+      "spanLabel": "보여 줄 기간",
+      "spanAll": "전체",
+      "spanYear": "최근 1년만",
+      "ovYearNote": "최근 1년({d} 이후)의 경과입니다. 그 이전 내용은 들어 있지 않습니다.",
+      "ovNoDate": "날짜 없음"
+    }
+  }
+});
+mergeDeep(TBL.zh, {
+  "common": {
+    "discardOpen": "写的内容还没有保存。要放弃并打开另一栏吗？"
+  },
+  "screen": {
+    "home": {
+      "nextAppt": "下次预约：{d}"
+    },
+    "nenpyo": {
+      "spanLabel": "给对方看的时间范围",
+      "spanAll": "全部",
+      "spanYear": "只看最近1年",
+      "ovYearNote": "这里只有最近1年（{d}起）的经过，不包含更早的内容。",
+      "ovNoDate": "无日期"
+    }
+  }
+});
+mergeDeep(TBL.ar, {
+  "common": {
+    "discardOpen": "ما كتبته لم يُحفظ بعد. هل تريد تجاهله وفتح خانة أخرى؟"
+  },
+  "screen": {
+    "home": {
+      "nextAppt": "الموعد القادم: {d}"
+    },
+    "nenpyo": {
+      "spanLabel": "الفترة المعروضة",
+      "spanAll": "الكل",
+      "spanYear": "آخر سنة فقط",
+      "ovYearNote": "هذه أحداث آخر سنة فقط (منذ {d}). ولا تشمل ما قبل ذلك.",
+      "ovNoDate": "بلا تاريخ"
+    }
+  }
+});
 /* 翻訳前の仮置き: de〜ar は en を流用する(翻訳Workflowで各言語を書いたらこの行より上に追加し、ここは残してよい) */
 ['de','fr','es','it','pt','nl','sv','ko','zh','ar'].forEach(function(l){
   if(!TBL[l]) TBL[l] = JSON.parse(JSON.stringify(en));

@@ -7,6 +7,23 @@
 (function(){
   var GUIDE_URL = 'https://maimmaim20230728-blip.github.io/seido_guide_web/';
 
+  /* 'YYYY-MM-DD' を その言葉の短い日付に(年が今年と違うときは年も)。アラビア語も西暦で出す */
+  var DATE_TAG = { ja:'ja-JP', en:'en-US', de:'de-DE', fr:'fr-FR', es:'es-ES', it:'it-IT', pt:'pt-PT', nl:'nl-NL', sv:'sv-SE', ko:'ko-KR', zh:'zh-CN', ar:'ar-u-ca-gregory' };
+  function dayText(day, today, lang){
+    var d = new Date(Number(day.slice(0, 4)), Number(day.slice(5, 7)) - 1, Number(day.slice(8, 10)));
+    var opt = { month:'short', day:'numeric' };
+    if(day.slice(0, 4) !== today.slice(0, 4)) opt.year = 'numeric';
+    try{ return d.toLocaleDateString(DATE_TAG[lang] || 'ja-JP', opt); }catch(_){ return day; }
+  }
+
+  /* 開いたまま 日が変わっても「つぎの 予約: きょう」が残らないように、前面に戻ったときに その1行だけ描き直す(打ちかけの字はそのまま) */
+  var redrawNext = null;
+  function onShown(){ if(redrawNext && document.visibilityState !== 'hidden') redrawNext(); }
+  try{
+    document.addEventListener('visibilitychange', onShown);
+    window.addEventListener('pageshow', onShown);
+  }catch(_){}
+
   window.SCREENS.register('home', {
     render: function(c, api){
       var U = window.JUNBI_UI, T = api.T;
@@ -53,6 +70,36 @@
       countEl.id = 'home-count';
       add.appendChild(countEl);
       c.appendChild(add);
+
+      /* --- つぎの 予約(窓口の「次の予約」で 今日以降の いちばん近い日)。
+         ホームは人に見られることがあるので、窓口の名前は出さず日付だけ。無ければ出さない --- */
+      var nextBox = api.el('div');
+      c.appendChild(nextBox);
+      var drawnDay = '';
+      function drawNext(){
+        var today = U.today();
+        if(today === drawnDay) return;
+        drawnDay = today;
+        nextBox.textContent = '';
+        var nextDay = '';
+        U.list(api, 'places.v1').forEach(function(r){
+          var d = String(r.next || '');
+          if(/^\d{4}-\d{2}-\d{2}$/.test(d) && d >= today && (!nextDay || d < nextDay)) nextDay = d;
+        });
+        if(!nextDay) return;
+        var parts = U.fmt(T('screen.home.nextAppt'), { d: '\n' }).split('\n');
+        var nb = api.el('button', 'btn wide next-appt');
+        nb.id = 'home-next';
+        nb.type = 'button';
+        nb.appendChild(api.el('span', null, parts[0]));
+        var dv = api.el('span', 'next-date', nextDay === today ? T('common.today') : dayText(nextDay, today, api.lang));
+        nb.appendChild(dv);
+        if(parts[1]) nb.appendChild(api.el('span', null, parts[1]));
+        api.Tap.bind(nb, function(){ api.go('madoguchi'); });
+        nextBox.appendChild(nb);
+      }
+      drawNext();
+      redrawNext = drawNext;
 
       /* --- 大ボタン --- */
       function big(id, ico, label, scr, primary){
